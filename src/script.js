@@ -24,3 +24,76 @@ let visitas = [
         observacoes: ""
     }
 ];
+
+function cadastrarObjetos() {
+
+    var empresa = document.getElementById("empresa").value;
+    var cidade = document.getElementById("cidade").value;
+    var area = document.getElementById("area").value;
+    var turma = document.getElementById("turma").value;
+    var responsavel = document.getElementById("responsavel").value;
+    var data = document.getElementById("data").value;
+    var horario = document.getElementById("horaio").value;
+    var vagas = document.getElementById("vagas").value;
+    var observacoes = document.getElementById("observacoes").value;
+
+
+
+
+
+    var novoObjeto  = {
+        empresa : empresa,
+        cidade : cidade,
+        area : area,
+        turma : turma,
+        responsavel : responsavel,
+        data : data,
+        horario : horario,
+        vagas : vagas,
+        observacoes : observacoes
+    }
+    
+
+
+   visitas.push(novoObjeto);
+
+
+mostrarVisitas()
+
+
+}
+
+
+function mostrarVisitas () {
+   const visitasHtml = document.getElementById("lista-visitas")
+
+   visitasHtml.innerHTML = "";
+
+   for(var visitas of visitas.reverse()) {
+       const dataFormatada = visitas.data.split("-").reverse().join("/");
+
+       visitasHtml.innerHTML += `
+         <li> 
+
+
+                   <span class="empresa">${visitas.empresa}</span>
+                   <h3>${visitas.nome}</h3>
+                    <p class="cidade">${objeto.cidade} - ${dataFormatada}</p>
+                    <p>${visitas.area}</p>
+                    <p>${visitas.turma}</p>
+                    <p>${visitas.responsavel}</p>
+                    <p>${visitas.horario}</p>
+                    <p>${visitas.vagas}</p>
+                    <p>${visitas.observacoes}</p>
+       <li>
+
+       `;
+   }
+}
+
+
+
+
+
+
+

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Agenda de Visitas Técnicas | SENAI</title>
+    <title>Mural de Oficinas | SENAI</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -11,69 +11,87 @@
     <header class="cabecalho">
         <div class="largura">
             <p class="instituicao">SENAI</p>
-            <h1>Agenda de Visitas Técnicas</h1>
+            <h1>Mural de Oficinas</h1>
         </div>
     </header>
 
     <main class="largura">
-        <section class="painel" aria-labelledby="titulo-formulario">
-            <h2 id="titulo-formulario">Cadastrar visita</h2>
+        <section class="painel" aria-labelledby="titulo-cadastro">
+            <h2 id="titulo-cadastro">Cadastrar oficina</h2>
 
-            <form id="form-visita">
-                <div class="campos">
-                    <label class="campo-inteiro">Empresa
-                        <input name="empresa" type="text" placeholder="Ex.: Cerâmica Vale Azul" required>
-                    </label>
-
-                    <label>Cidade
-                        <input name="cidade" type="text" placeholder="Ex.: Tijucas" required>
-                    </label>
-
-                    <label>Área
-                        <select name="area" required>
-                            <option value="">Selecione</option>
-                            <option>Automação</option>
-                            <option>Logística</option>
-                            <option>Produção</option>
-                        </select>
-                    </label>
-
-                    <label>Turma
-                        <input name="turma" type="text" placeholder="Ex.: DS 2026" required>
-                    </label>
-
-                    <label>Professor responsável
-                        <input name="responsavel" type="text" placeholder="Ex.: Ana Ribeiro" required>
-                    </label>
-
-                    <label>Data da visita
-                        <input name="data" type="date" required>
-                    </label>
-
-                    <label>Horário de saída
-                        <input name="horario" type="time" required>
-                    </label>
-
-                    <label class="campo-inteiro">Número de vagas
-                        <input name="vagas" type="number" min="1" step="1" placeholder="Ex.: 20" required>
-                    </label>
-
-                    <label class="campo-inteiro">Observações (opcional)
-                        <textarea name="observacoes" rows="3" placeholder="Ex.: Levar documento com foto"></textarea>
-                    </label>
+            <div class="campos">
+                <div class="campo-inteiro">
+                    <label for="nome">Nome da oficina</label>
+                    <input id="nome" type="text" placeholder="Ex.: Introdução à impressão 3D">
                 </div>
 
-                <div class="acoes-formulario">
-                    <button id="botao-salvar" type="button">Cadastrar visita</button>
+                <div>
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria">
+                        <option value="">Selecione</option>
+                        <option>Tecnologia</option>
+                        <option>Design</option>
+                        <option>Gestão</option>
+                    </select>
                 </div>
-                <p id="mensagem" role="status"></p>
-            </form>
+
+                <div>
+                    <label for="vagas">Número de vagas</label>
+                    <input id="vagas" type="number" min="1" step="1" placeholder="Ex.: 15">
+                </div>
+
+                <div>
+                    <label for="data">Data da oficina</label>
+                    <input id="data" type="date">
+                </div>
+
+                <div>
+                    <label for="turno">Turno</label>
+                    <select id="turno">
+                        <option value="">Selecione</option>
+                        <option>Manhã</option>
+                        <option>Tarde</option>
+                        <option>Noite</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="carga-horaria">Carga horária (horas)</label>
+                    <input id="carga-horaria" type="number" min="1" step="1" placeholder="Ex.: 4">
+                </div>
+
+                <div class="campo-inteiro">
+                    <label for="descricao">Descrição (opcional)</label>
+                    <textarea id="descricao" rows="3" placeholder="O que será feito na oficina?"></textarea>
+                </div>
+            </div>
+
+            <div class="acoes-formulario">
+                <button id="botao-cadastrar" type="button" onclick="salvarOficina()">Cadastrar oficina</button>
+                <button id="botao-cancelar" type="button" class="secundario" onclick="cancelarEdicao()" hidden>Cancelar edição</button>
+            </div>
+            <p id="mensagem" role="status"></p>
         </section>
 
         <section aria-labelledby="titulo-lista">
-            <h2 id="titulo-lista">Visitas agendadas</h2>
-            <ul id="lista-visitas"></ul>
+            <h2 id="titulo-lista">Oficinas cadastradas</h2>
+            <ul id="lista-oficinas"></ul>
         </section>
     </main>
+
+    <template id="modelo-oficina">
+        <li class="card">
+            <span class="categoria"></span>
+            <h3 class="nome"></h3>
+            <p class="detalhes"></p>
+            <p class="capacidade detalhes"></p>
+            <p class="descricao"></p>
+            <div class="acoes-card">
+                 <button type="button" onclick="cadastrarObjetos()">Cadastrar</button>
+                <button type="button" class="secundario editar">Editar</button>
+                <button type="button" class="excluir">Excluir</button>
+            </div>
+        </li>
+    </template>
 </body>
 </html>
